@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Lucía y Hugo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit (Moderna Sans) y Newsreader (Editorial Serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración Tailwind personalizada -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clay: '#C87961',      /* Terracotta */
+                        clayLight: '#e49a84', /* Terracotta claro */
+                        sand: '#F5EBE1',      /* Arena muy claro fondo */
+                        latte: '#E6D3C1',     /* Marrón café con leche */
+                        espresso: '#3D2C23',  /* Marrón muy oscuro para textos */
+                        sage: '#A3A895'       /* Verde salvia suave para detalles */
+                    },
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        serif: ['"Newsreader"', 'serif'],
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '3rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+            background-color: #F5EBE1;
+        }
+        
+        /* Ocultar barra de scroll para un look más app/limpio */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EBE1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6D3C1;
+            border-radius: 10px;
+        }
+        
+        /* Animación suave para imágenes */
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Estilo Polaroid personalizado para la galería */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(230, 211, 193, 0.5); /* Borde latte muy sutil */
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-10px) rotate(0deg) scale(1.05) !important;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="text-espresso font-sans antialiased selection:bg-clay selection:text-white pb-20">
+
+    <!-- HERO SECTION (Estilo píldora) -->
+    <header class="min-h-[90vh] flex flex-col items-center justify-center px-4 pt-10">
+        <div class="bg-latte w-full max-w-5xl rounded-[3rem] overflow-hidden relative shadow-sm h-[80vh] flex flex-col items-center justify-center p-8">
+            
+            <!-- Imagen de fondo recortada -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=80" alt="Lucía y Hugo" class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-b from-sand/40 to-espresso/60 mix-blend-multiply"></div>
+            </div>
+
+            <div class="relative z-10 text-center text-white mt-auto mb-10">
+                <p class="uppercase tracking-[0.3em] text-sm mb-4 font-light">Nos casamos</p>
+                <h1 class="font-serif text-7xl md:text-9xl tracking-tight mb-2">Lucía <span class="italic font-light">&</span> Hugo</h1>
+                <p class="text-xl md:text-2xl font-light tracking-[0.1em] mt-4">28 . 05 . 2027</p>
+            </div>
+            
+            <a href="#rsvp" class="relative z-10 bg-sand text-espresso px-8 py-4 rounded-full font-medium tracking-wide hover:bg-clay hover:text-white transition-colors duration-300 shadow-lg mb-8">
+                Confirmar Asistencia
+            </a>
+        </div>
+    </header>
+
+    <!-- INTRO / VIBE CHECK -->
+    <section class="py-20 px-6 max-w-3xl mx-auto text-center">
+        <h2 class="font-serif text-4xl md:text-5xl mb-6 text-clay italic">Let's celebrate love</h2>
+        <p class="text-lg font-light leading-relaxed mb-6">
+            Llevamos años compartiendo pizzas, viajes en furgoneta, maratones de series y muchísimas risas. Ahora toca celebrar todo eso por todo lo alto.
+        </p>
+        <p class="text-lg font-light leading-relaxed">
+            Hemos preparado un fiestón increíble y tú eres una pieza fundamental. Prometemos buena música, comida espectacular y cero momentos aburridos. ¿Te apuntas?
+        </p>
+    </section>
+
+    <!-- TIMELINE (Estilo Bento Grid Redondito) -->
+    <section class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="font-serif text-4xl md:text-5xl text-espresso mb-2">El Plan</h2>
+            <p class="uppercase tracking-widest text-clay text-sm">Horarios y momentazos</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            <!-- Card 1 -->
+            <div class="bg-white rounded-4xl p-8 text-center flex flex-col justify-center items-center shadow-sm border border-latte/50 hover:-translate-y-2 transition-transform duration-300">
+                <span class="bg-latte text-espresso px-4 py-1 rounded-full text-sm font-bold mb-6">17:30</span>
+                <i class="fa-solid fa-champagne-glasses text-4xl text-clay mb-4"></i>
+                <h3 class="font-serif text-2xl mb-2">Ceremonia</h3>
+                <p class="text-sm font-light text-espresso/70">Corta, dulce y directa al grano. ¡Sed puntuales!</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-clay text-white rounded-4xl p-8 text-center flex flex-col justify-center items-center shadow-sm hover:-translate-y-2 transition-transform duration-300">
+                <span class="bg-white/20 text-white px-4 py-1 rounded-full text-sm font-bold mb-6">19:00</span>
+                <i class="fa-solid fa-martini-glass-citrus text-4xl mb-4"></i>
+                <h3 class="font-serif text-2xl mb-2">Cóctel al atardecer</h3>
+                <p class="text-sm font-light text-white/80">Cervezas frías, vinito y aperitivos ricos mientras cae el sol.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-4xl p-8 text-center flex flex-col justify-center items-center shadow-sm border border-latte/50 hover:-translate-y-2 transition-transform duration-300">
+                <span class="bg-latte text-espresso px-4 py-1 rounded-full text-sm font-bold mb-6">21:00</span>
+                <i class="fa-solid fa-plate-wheat text-4xl text-clay mb-4"></i>
+                <h3 class="font-serif text-2xl mb-2">Cena bajo las luces</h3>
+                <p class="text-sm font-light text-espresso/70">Acomodaos, comed bien y coged fuerzas para lo que viene.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bg-espresso text-white rounded-4xl p-8 text-center flex flex-col justify-center items-center shadow-sm hover:-translate-y-2 transition-transform duration-300">
+                <span class="bg-white/20 text-white px-4 py-1 rounded-full text-sm font-bold mb-6">23:30</span>
+                <i class="fa-solid fa-compact-disc text-4xl text-clayLight mb-4"></i>
+                <h3 class="font-serif text-2xl mb-2">Fiestón</h3>
+                <p class="text-sm font-light text-white/70">DJ, luces, barra libre y zapatillas cómodas.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- UBICACIÓN E IMÁGENES -->
+    <section class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="bg-latte rounded-[3rem] p-4 md:p-8 flex flex-col md:flex-row gap-8">
+            
+            <!-- Info Text -->
+            <div class="md:w-1/2 bg-sand rounded-4xl p-10 flex flex-col justify-center">
+                <p class="uppercase tracking-widest text-clay text-sm mb-2">Dónde</p>
+                <h2 class="font-serif text-4xl md:text-5xl mb-6">Finca La Toscana</h2>
+                <p class="font-light mb-8 leading-relaxed">
+                    Hemos elegido una finca preciosa en plena naturaleza para hacer toda la boda en el mismo sitio. Nada de coger el coche entre la ceremonia y el banquete.
+                </p>
+                <div class="flex flex-col gap-4">
+                    <a href="#" class="bg-clay text-white px-6 py-3 rounded-full text-center font-medium hover:bg-espresso transition-colors"><i class="fa-brands fa-google mr-2"></i> Abrir en Maps</a>
+                    <a href="#" class="border border-espresso text-espresso px-6 py-3 rounded-full text-center font-medium hover:bg-espresso hover:text-white transition-colors"><i class="fa-brands fa-waze mr-2"></i> Abrir en Waze</a>
+                </div>
+            </div>
+
+            <!-- Images Grid -->
+            <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <div class="rounded-4xl overflow-hidden img-zoom shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Finca" class="w-full h-full object-cover transition-transform duration-500">
+                </div>
+                <div class="rounded-4xl overflow-hidden img-zoom shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892ebeea6?auto=format&fit=crop&w=600&q=80" alt="Fiesta" class="w-full h-full object-cover transition-transform duration-500">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INFO ÚTIL (Buses, Dress Code...) -->
+    <section class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            
+            <div class="bg-white p-10 rounded-4xl border border-latte/50 shadow-sm">
+                <div class="bg-latte w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-espresso text-2xl">
+                    <i class="fa-solid fa-van-shuttle"></i>
+                </div>
+                <h3 class="font-serif text-2xl mb-3">Autobuses</h3>
+                <p class="text-sm font-light leading-relaxed">
+                    Saldrán buses desde el centro a las 16:30h. Habrá vuelta a las 02:00h y al cierre (05:00h).
+                </p>
+            </div>
+
+            <div class="bg-white p-10 rounded-4xl border border-latte/50 shadow-sm">
+                <div class="bg-latte w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-espresso text-2xl">
+                    <i class="fa-solid fa-bed"></i>
+                </div>
+                <h3 class="font-serif text-2xl mb-3">Dormir</h3>
+                <p class="text-sm font-light leading-relaxed">
+                    Si venís de fuera, os recomendamos el <em>Hotel Rural El Valle</em> o los Airbnbs del pueblo cercano.
+                </p>
+            </div>
+
+            <div class="bg-white p-10 rounded-4xl border border-latte/50 shadow-sm">
+                <div class="bg-latte w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-espresso text-2xl">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+                <h3 class="font-serif text-2xl mb-3">Dress Code</h3>
+                <p class="text-sm font-light leading-relaxed">
+                    Elegante pero sin pasarse. <strong>Prohibidísimo el blanco</strong> (eso dejádselo a la novia). ¡Traed calzado cómodo para la fiesta!
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LISTA DE REGALOS -->
+    <section class="py-20 px-6 text-center">
+        <h2 class="font-serif text-4xl mb-4 text-clay italic">Regalos</h2>
+        <p class="font-light mb-8 max-w-2xl mx-auto">
+            El mayor regalo es que vengáis a liarla con nosotros. Pero si os apetece aportar vuestro granito de arena para nuestro viaje a Japón, aquí os dejamos nuestra hucha virtual.
+        </p>
+        <button onclick="document.getElementById('cuenta').classList.toggle('hidden')" class="border-2 border-clay text-clay px-8 py-3 rounded-full font-medium hover:bg-clay hover:text-white transition-colors">
+            Ver número de cuenta
+        </button>
+        <div id="cuenta" class="hidden mt-6 bg-white max-w-md mx-auto p-6 rounded-3xl border border-latte shadow-sm">
+            <p class="font-mono text-xl text-espresso mb-2">ESXX 1234 5678 9012 3456</p>
+            <p class="text-sm text-espresso/60">Lucía y Hugo</p>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE RECUERDOS (NUEVA SECCIÓN AESTHETIC) -->
+    <section class="py-20 px-4 max-w-5xl mx-auto relative overflow-hidden">
+        <div class="bg-white rounded-[3rem] p-8 md:p-14 shadow-sm border border-latte/30 flex flex-col md:flex-row items-center gap-12">
+            
+            <!-- Composición de fotos simuladas (Polaroids) -->
+            <div class="md:w-1/2 relative h-64 w-full flex justify-center items-center">
+                <!-- Polaroid 1 (Fondo izquierda) -->
+                <div class="polaroid absolute w-40 h-48 -rotate-12 left-4 md:left-10 z-10 hidden sm:block">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover grayscale opacity-50" alt="Recuerdo 1">
+                </div>
+                <!-- Polaroid 2 (Centro arriba) -->
+                <div class="polaroid absolute w-48 h-56 rotate-3 z-30 shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover blur-[2px]" alt="Recuerdo principal">
+                    <div class="absolute inset-0 flex items-center justify-center flex-col text-espresso">
+                        <i class="fa-solid fa-lock text-3xl mb-2 text-clay"></i>
+                    </div>
+                </div>
+                <!-- Polaroid 3 (Fondo derecha) -->
+                <div class="polaroid absolute w-40 h-48 rotate-12 right-4 md:right-10 z-20 hidden sm:block">
+                    <img src="https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=300&q=80" class="w-full h-full object-cover grayscale opacity-50" alt="Recuerdo 3">
+                </div>
+            </div>
+
+            <!-- Texto de la Galería -->
+            <div class="md:w-1/2 text-center md:text-left z-40">
+                <span class="bg-latte text-espresso px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">Flash Warning 📸</span>
+                <h2 class="font-serif text-4xl mb-4 text-espresso">Nuestra Galería</h2>
+                <p class="font-light text-espresso/70 mb-8 leading-relaxed">
+                    Tendremos a un fotógrafo profesional brutal, pero sabemos que las mejores fotos (y las más vergonzosas) salen de vuestros móviles. El día después de la boda habilitaremos este espacio para que compartáis todas vuestras joyas.
+                </p>
+                <!-- Botón bloqueado inicialmente -->
+                <button disabled class="bg-sand text-espresso/50 border border-espresso/20 px-8 py-4 rounded-full font-medium tracking-wide w-full md:w-auto cursor-not-allowed">
+                    <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Subir fotos (Muy pronto)
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FORMULARIO RSVP MUY REDONDEADO -->
+    <section id="rsvp" class="py-20 px-4 max-w-3xl mx-auto">
+        <div class="bg-white p-8 md:p-14 rounded-[3rem] shadow-lg border border-latte/30">
+            <div class="text-center mb-10">
+                <span class="bg-clay/20 text-clay px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">R.S.V.P</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-2">Confirma tu asistencia</h2>
+                <p class="text-espresso/70 font-light">Dinos algo antes del 1 de Abril, por favor 🙏</p>
+            </div>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('¡Datos del formulario listos!');">
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium mb-2 pl-4">Nombre y Apellidos *</label>
+                    <input type="text" required class="w-full bg-sand border-none rounded-full px-6 py-4 focus:ring-2 focus:ring-clay focus:outline-none transition-all" placeholder="Ej: Martina Gómez">
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-sm font-medium mb-4 pl-4">¿Te vienes de fiesta? *</label>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <label class="flex-1 bg-sand rounded-full p-4 cursor-pointer hover:bg-latte transition-colors flex items-center justify-center border-2 border-transparent has-[:checked]:border-clay has-[:checked]:bg-clay/10">
+                            <input type="radio" name="asiste" value="si" class="hidden" required onclick="document.getElementById('opciones-extra').classList.remove('hidden')">
+                            <span class="font-medium">¡Obvio que sí! 🥂</span>
+                        </label>
+                        <label class="flex-1 bg-sand rounded-full p-4 cursor-pointer hover:bg-latte transition-colors flex items-center justify-center border-2 border-transparent has-[:checked]:border-espresso has-[:checked]:bg-espresso/10">
+                            <input type="radio" name="asiste" value="no" class="hidden" onclick="document.getElementById('opciones-extra').classList.add('hidden')">
+                            <span class="font-medium">Me lo pierdo 😢</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Oculto si dice que no asiste -->
+                <div id="opciones-extra" class="hidden space-y-8 animate-fade-in">
+                    
+                    <!-- ALERGIAS MUY DESTACADO -->
+                    <div class="bg-latte/30 p-6 rounded-3xl border border-clay/20">
+                        <label class="block text-sm font-bold text-clay mb-2 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-2"></i> Alergias e Intolerancias
+                        </label>
+                        <p class="text-xs text-espresso/70 mb-4">Es súper importante para organizar el menú con el catering. Escribe "Ninguna" si comes de todo.</p>
+                        <textarea required class="w-full bg-white border-none rounded-2xl px-6 py-4 focus:ring-2 focus:ring-clay focus:outline-none transition-all resize-none" rows="2" placeholder="Celiaquía, alergia a frutos secos, intolerancia a la lactosa, soy vegano..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2 pl-4">¿Vas a usar el autobús?</label>
+                        <select class="w-full bg-sand border-none rounded-full px-6 py-4 focus:ring-2 focus:ring-clay focus:outline-none transition-all cursor-pointer appearance-none">
+                            <option value="">Selecciona una opción...</option>
+                            <option value="ida_vuelta">Sí, de ida y de vuelta</option>
+                            <option value="solo_ida">Solo ida</option>
+                            <option value="solo_vuelta">Solo vuelta</option>
+                            <option value="no">No, voy en mi coche</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2 pl-4">Pídenos un temazo para la fiesta</label>
+                        <input type="text" class="w-full bg-sand border-none rounded-full px-6 py-4 focus:ring-2 focus:ring-clay focus:outline-none transition-all" placeholder="Esa canción que te hace darlo todo...">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="w-full mt-10 bg-clay text-white text-lg font-medium py-4 rounded-full hover:bg-espresso transition-colors duration-300 shadow-md">
+                    Enviar Confirmación
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="text-center py-10 text-espresso/50 text-sm">
+        <p>Hecho con ❤️ para Lucía y Hugo</p>
+    </footer>
+
+</body>
+</html>
